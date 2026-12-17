@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Central London skyline · today and 2036</title>
+<style>
+:root{--ink:#1d1f22;--mut:#6b6f76;--line:rgba(20,22,26,.10);--bg:#f4f3f0;--glass:rgba(255,255,255,.86);--acc:#ff5a36;--acc2:#ff8f73;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.07)}
+#top{position:fixed;left:14px;top:12px;right:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none;padding-top:env(safe-area-inset-top)}
+#title{pointer-events:auto;padding:2px 2px}
+#title h1{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em}
+#title p{margin:1px 0 0;color:var(--mut);font-size:12px}
+#title h1,#title p{text-shadow:0 0 4px #f4f3f0,0 0 8px #f4f3f0,0 0 12px #f4f3f0}
+#seg{pointer-events:auto;display:flex;border-radius:999px;padding:3px}
+#seg button{border:0;background:none;font:inherit;font-weight:600;font-size:13px;color:var(--mut);padding:7px 14px;border-radius:999px;cursor:pointer}
+#seg button.on{background:var(--ink);color:#fff}
+#bar{position:fixed;left:14px;bottom:14px;display:flex;gap:6px;padding-bottom:env(safe-area-inset-bottom)}
+#bar button{border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:inherit;font-size:13px;font-weight:550;color:var(--ink);padding:8px 13px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+#bar button.on{background:var(--ink);color:#fff}
+.pop{position:fixed;left:14px;bottom:60px;border-radius:14px;padding:6px;display:none;max-height:calc(100% - 150px);overflow:auto;width:min(340px,calc(100% - 28px))}
+.pop.show{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:9px;cursor:pointer;user-select:none}
+.row:hover{background:rgba(0,0,0,.035)}
+.sw{width:34px;height:20px;border-radius:999px;background:#d5d3cf;position:relative;flex:none;transition:.15s}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.row.on .sw{background:var(--ink)} .row.on .sw:after{left:16px}
+.hd{font-size:11px;font-weight:650;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px 4px}
+#tlist .t{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;cursor:pointer}
+#tlist .t:hover{background:rgba(0,0,0,.035)}
+#tlist .n{font-weight:560;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tlist .s{color:var(--mut);font-size:11.5px}
+#tlist .h{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;text-align:right}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.dot.c{background:var(--acc2)} .dot.p{background:transparent;border:1.6px solid var(--acc)}
+#info{position:fixed;right:14px;bottom:14px;width:min(330px,calc(100% - 28px));border-radius:16px;padding:14px 16px 12px;display:none;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+#info.show{display:block}
+#info h2{margin:0 26px 2px 0;font-size:16px;font-weight:650;letter-spacing:-.01em}
+#info .st{font-size:12px;color:var(--mut);display:flex;gap:7px;align-items:center}
+#info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 6px;font-size:13px}
+#info dt{color:var(--mut)} #info dd{margin:0;font-weight:560;font-variant-numeric:tabular-nums}
+#info .note{font-size:11.5px;color:var(--mut);margin-top:6px}
+#info a{color:var(--ink);font-size:11.5px;word-break:break-all}
+#info .x,#src .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;line-height:1;color:var(--mut);cursor:pointer;padding:4px}
+#src{font-size:12.5px;color:#3c3f44;padding:12px 14px!important}
+#src p{margin:0 0 8px} #src a{color:var(--ink)}
+#legend{position:fixed;right:14px;top:62px;border-radius:12px;padding:7px 10px;font-size:11.5px;color:#3c3f44;display:none;gap:10px;align-items:center}
+#legend.show{display:flex} #legend span{display:flex;gap:5px;align-items:center}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:11.5px;font-weight:560;color:var(--ink);transform-origin:0 0;will-change:transform}
+.lb.lm{color:#4b4f55;font-weight:500;font-size:11px;letter-spacing:.01em;text-shadow:0 0 3px #f4f3f0,0 0 3px #f4f3f0,0 0 3px #f4f3f0}
+.lb.tw{pointer-events:auto;cursor:pointer;background:#fff;border-radius:999px;padding:3px 8px 3px 6px;display:flex;gap:5px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.12);border:1px solid rgba(255,90,54,.35)}
+.lb.tw b{font-weight:650;font-variant-numeric:tabular-nums}
+.lb.hub{pointer-events:auto;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#25282c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.lb.hub i{width:11px;height:11px;border-radius:50%;border:2.6px solid #d6262b;background:#fff;flex:none;box-sizing:border-box}
+.lb.hub.minor{font-weight:500;font-size:10.5px;color:#3b3e43}
+.lb.hub.minor i{width:9px;height:9px;border-width:2px}
+.lb.pr{font-size:10.5px;font-weight:600;background:rgba(255,255,255,.9);border-radius:6px;padding:2px 6px;border:1px dashed rgba(0,0,0,.25)}
+.lb.ring{color:#8a8d92;font-size:10.5px;font-weight:500}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;pointer-events:none}
+@media (max-width:520px){#title h1{font-size:15px}#title p{font-size:11px}#seg button{padding:6px 11px;font-size:12.5px}#bar button{padding:7px 11px;font-size:12.5px}#legend{top:auto;bottom:58px;right:14px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="labels"></div>
+<div id="load">Loading London…</div>
+<div id="top">
+  <div id="title" class=""><h1>Central London</h1><p>5 km around Charing Cross</p></div>
+  <div id="seg" class="glass"><button id="m-today" class="on">Today</button><button id="m-2036">2036</button></div>
+</div>
+<div id="legend" class="glass"><span><i class="dot"></i>Under construction</span><span><i class="dot c"></i>Consented</span><span><i class="dot p"></i>In planning</span></div>
+<div id="bar"><button id="b-layers">Layers</button><button id="b-towers">Towers</button><button id="b-src">Sources</button><button id="b-reset" aria-label="Reset view">Reset</button></div>
+<div id="layers" class="pop glass"></div>
+<div id="towers" class="pop glass"><div class="hd">Upcoming towers · tallest first</div><div id="tlist"></div></div>
+<div id="src" class="pop glass"><button class="x" data-close="src">×</button>
+<p><b>How this is built</b></p>
+<p>Existing buildings: OpenStreetMap footprints, heights from <i>height</i> tags or storeys × 3.5 m. Buildings with no data use 12 m (estimate). Low-rise is merged into simple blocks to keep it fast.</p>
+<p>Upcoming towers: under construction and consented schemes from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_London" target="_blank" rel="noopener">list of tallest buildings in London</a> and the references it cites, plus two City schemes in planning (City Scope, Planning Geek). Heights and storeys are as published; anything estimated says so. Footprints are indicative blocks unless taken from an OSM construction outline. Expected years are developers' or press estimates.</p>
+<p>Transport: rail lines and stations from OpenStreetMap route relations, in TfL line colours. HS2: GOV.UK six-monthly report, Dec 2026. Bakerloo extension: TfL FOI, Nov 2026.</p>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Wikipedia text CC BY-SA. No Google content is used.</p>
+</div>
+<div id="info" class="glass"><button class="x" id="info-x">×</button><div id="info-b"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { MapControls } from 'three/addons/controls/MapControls.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+
+const $=s=>document.querySelector(s);
+const [D,BL]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('bld.json').then(r=>r.json())]);
+const canvas=$('#c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const BG=new THREE.Color('#f4f3f0'); scene.background=BG; scene.fog=new THREE.Fog(BG,9000,20000);
+const camera=new THREE.PerspectiveCamera(42,1,2,30000);
+scene.add(new THREE.HemisphereLight(0xffffff,0xa9a49b,1.35));
+const sun=new THREE.DirectionalLight(0xffffff,1.45); sun.position.set(0.7,1,-0.45); scene.add(sun);
+const P=(x,y,h=0)=>new THREE.Vector3(x,h,-y);
+const groups={};
+function grp(k){return groups[k]||(groups[k]=(()=>{const g=new THREE.Group();scene.add(g);return g})())}
+
+// ground
+const R=5000;
+{const g=new THREE.Mesh(new THREE.CircleGeometry(R,128).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#e9e7e2'}));g.renderOrder=-10;g.material.depthWrite=false;scene.add(g);
+ const out=new THREE.Mesh(new THREE.RingGeometry(R,40000,128).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#f1efeb',depthWrite:false}));out.renderOrder=-11;scene.add(out);}
+function flatMesh(polys,color,order){
+  const pos=[];
+  for(const p of polys){const rings=p.map(r=>{const v=[];for(let i=0;i<r.length;i+=2)v.push(new THREE.Vector2(r[i],r[i+1]));return v});
+    let c=rings[0]; if(THREE.ShapeUtils.isClockWise(c))c=c.slice().reverse();
+    const holes=rings.slice(1).map(h=>THREE.ShapeUtils.isClockWise(h)?h:h.slice().reverse());
+    const all=c.concat(...holes); const tris=THREE.ShapeUtils.triangulateShape(c,holes);
+    for(const t of tris)for(const i of t)pos.push(all[i].x,0,-all[i].y);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color,depthWrite:false,side:THREE.DoubleSide}));m.renderOrder=order;return m;}
+grp('base').add(flatMesh(D.areas.green,'#d6e2cc',-9));
+grp('base').add(flatMesh(D.areas.water,'#bcd3df',-8));
+// ring outline
+{const pts=[];for(let i=0;i<=256;i++){const a=i/256*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*R,0,Math.sin(a)*R))}
+ const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:'#9a9da3',dashSize:60,gapSize:40,depthWrite:false}));l.computeLineDistances();l.renderOrder=-7;scene.add(l);}
+
+// buildings
+function decode(b64){const s=atob(b64);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Int16Array(u.buffer)}
+const wallCol=new THREE.Color('#cfccc6'), roofCol=new THREE.Color('#f3f2ef');
+function buildMesh(b64,tint){
+  const a=decode(b64);const pos=[],nor=[],col=[];let i=0;
+  const wc=tint?wallCol.clone().lerp(new THREE.Color(tint),.25):wallCol;
+  while(i<a.length){const h=a[i++]/10;const nr=a[i++];const lens=[];for(let k=0;k<nr;k++)lens.push(a[i++]);
+    const rings=lens.map(n=>{const v=[];for(let k=0;k<n;k++){v.push(new THREE.Vector2(a[i],a[i+1]));i+=2}return v});
+    let ext=rings[0]; if(THREE.ShapeUtils.isClockWise(ext))ext=ext.reverse();
+    const holes=rings.slice(1).map(r=>THREE.ShapeUtils.isClockWise(r)?r:r.reverse());
+    const shade=Math.min(1,h/160);
+    for(const r of [ext,...holes]){for(let k=0;k<r.length;k++){const p=r[k],q=r[(k+1)%r.length];const dx=q.x-p.x,dy=q.y-p.y;const L=Math.hypot(dx,dy)||1;const nx=dy/L,nz=dx/L;
+      pos.push(p.x,0,-p.y, q.x,0,-q.y, q.x,h,-q.y, p.x,0,-p.y, q.x,h,-q.y, p.x,h,-p.y);
+      for(let t=0;t<6;t++){nor.push(nx,0,nz);col.push(wc.r+shade*.05,wc.g+shade*.05,wc.b+shade*.06)}}}
+    const all=ext.concat(...holes);const tris=THREE.ShapeUtils.triangulateShape(ext,holes);
+    for(const t of tris){const A=all[t[0]],B=all[t[1]],C=all[t[2]];const cr=(B.x-A.x)*(C.y-A.y)-(B.y-A.y)*(C.x-A.x);const o=cr>0?[A,B,C]:[A,C,B];
+      for(const v of o){pos.push(v.x,h,-v.y);nor.push(0,1,0);col.push(roofCol.r,roofCol.g,roofCol.b)}}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  return new THREE.Mesh(g,bmat);}
+const bmat=new THREE.MeshLambertMaterial({vertexColors:true});
+const bA=new THREE.Group(),bR=new THREE.Group();
+for(const k of ['low','tall']){if(BL[k])bA.add(buildMesh(BL[k]))}
+for(const k of ['lowR','tallR']){if(BL[k])bR.add(buildMesh(BL[k]))}
+grp('bld').add(bA,bR);
+
+// rail lines
+const lineMats=[];
+function lineObj(segsList,color,width,dashed,order){
+  const pos=[];for(const s of segsList)for(let i=0;i+3<s.length;i+=2)pos.push(s[i],0,-s[i+1],s[i+2],0,-s[i+3]);
+  const g=new LineSegmentsGeometry();g.setPositions(pos);
+  const m=new LineMaterial({color,linewidth:width,dashed:!!dashed,dashSize:70,gapSize:45,transparent:true,opacity:dashed?1:.92,depthWrite:false,depthTest:false,worldUnits:false});
+  lineMats.push(m);const o=new LineSegments2(g,m);if(dashed)o.computeLineDistances();o.position.y=dashed?3:1.5;o.renderOrder=20+order;return o;}
+const ph=innerWidth<600;for(const l of D.rail){const w=(l.p===6?1.2:(l.p===1?2.4:2.0))*(ph?.8:1);grp('rail').add(lineObj(l.s,l.c,w,false,l.p===6?1:3+(6-l.p)))}
+for(const p of D.prop){grp('prop').add(lineObj(p.s,p.c,3.2,true,9))}
+
+// future towers
+const ACC=new THREE.Color('#ff5a36'),ACC2=new THREE.Color('#ff8f73');
+const towerMeshes=[];
+const tw=[...D.towers].sort((a,b)=>b.h-a.h);
+for(const t of tw){
+  const sh=new THREE.Shape(t.fp.map(([x,y])=>new THREE.Vector2(x-t.x,y-t.y)));
+  const g=new THREE.ExtrudeGeometry(sh,{depth:t.h,bevelEnabled:false});g.rotateX(-Math.PI/2);
+  if(t.fpsrc==='indicative'&&t.h>200){const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);const s=1-0.16*(y/t.h);p.setX(i,p.getX(i)*s);p.setZ(i,p.getZ(i)*s)}g.computeVertexNormals()}
+  const st=t.status;
+  const m=new THREE.MeshLambertMaterial({color:st==='consented'?ACC2:ACC,transparent:st==='in planning',opacity:st==='in planning'?.42:1,depthWrite:st!=='in planning'});
+  const mesh=new THREE.Mesh(g,m);mesh.renderOrder=40;mesh.position.set(t.x,0,-t.y);mesh.userData.t=t;
+  if(st!=='under construction'){const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),new THREE.LineBasicMaterial({color:'#c93d1f',transparent:true,opacity:st==='in planning'?.9:.35}));mesh.add(e)}
+  grp('towers').add(mesh);towerMeshes.push(mesh);t.mesh=mesh;}
+
+// labels
+const LBL=$('#labels');const labels=[];
+function addLabel(cls,html,pos,prio,onclick,anchor='c'){const el=document.createElement('div');el.className='lb '+cls;el.innerHTML=html;LBL.appendChild(el);if(onclick)el.addEventListener('click',e=>{e.stopPropagation();onclick()});const L={el,pos,prio,anchor,layer:null,w:0,h:0};labels.push(L);return L}
+const stTxt={'under construction':'Under construction','consented':'Consented','in planning':'In planning'};
+const dotCls=s=>s==='consented'?'dot c':(s==='in planning'?'dot p':'dot');
+const hTxt=t=>(t.hnote&&t.hnote.startsWith('estimate')?'~':'')+(Math.round(t.h*10)/10)+' m';
+for(const t of tw){const L=addLabel('tw','<i class="'+dotCls(t.status)+'"></i>'+t.name.replace(/ \(.+\)$/,'')+' <b>'+hTxt(t)+'</b>',P(t.x,t.y,t.h+6),1000+t.h,()=>showTower(t),'b');L.layer='towers';L.t=t}
+for(const h of D.hubs){const L=addLabel('hub'+(h.m?'':' minor'),'<i></i>'+h.n,P(h.x,h.y,2),h.m?600:300,null,'l');L.layer='hubs'}
+for(const l of D.lms){const L=addLabel('lm',l.n,P(l.x,l.y,l.n==='The Shard'?320:(l.n.includes('Park')?2:60)),200,null,'c');L.layer='lms'}
+{const L=addLabel('lm',D.edge.n+' →',P(D.edge.x,D.edge.y,2),150,null,'c');L.layer='lms'}
+{const L=addLabel('ring','5 km',P(0,-R,0),100,null,'c');L.layer='lms'}
+for(const p of D.prop){const s=p.s.reduce((a,b)=>b.length>a.length?b:a,[]);const m=Math.floor(s.length/4)*2;const L=addLabel('pr',p.n,P(s[m],s[m+1],4),700,()=>showProp(p),'c');L.layer='prop';L.el.style.pointerEvents='auto';L.el.style.cursor='pointer'}
+
+// state
+const state={mode:'today',layers:{bld:true,towers:true,rail:true,hubs:true,prop:true,lms:true}};
+const LAYERS=[['bld','Existing buildings'],['towers','Upcoming towers'],['rail','Rail lines'],['hubs','Transport hubs'],['prop','Proposed transport'],['lms','Landmark labels']];
+function layerVisible(k){if(k==='towers'||k==='prop')return state.mode==='2036'&&state.layers[k];return state.layers[k]}
+let grow=1,growStart=0;
+function apply(){
+  grp('bld').visible=state.layers.bld; bR.visible=state.mode==='today';
+  grp('towers').visible=layerVisible('towers'); grp('rail').visible=state.layers.rail; grp('prop').visible=layerVisible('prop');
+  $('#m-today').classList.toggle('on',state.mode==='today');$('#m-2036').classList.toggle('on',state.mode==='2036');
+  $('#legend').classList.toggle('show',state.mode==='2036'&&state.layers.towers);
+  bmat.color.set(state.mode==='2036'?'#f6f5f2':'#ffffff');
+  renderLayers();ask();}
+function setMode(m){if(m===state.mode)return;state.mode=m;if(m==='2036'){grow=0;growStart=performance.now()}else{closeInfo()}apply()}
+$('#m-today').onclick=()=>setMode('today');$('#m-2036').onclick=()=>setMode('2036');
+function renderLayers(){const el=$('#layers');el.innerHTML='<div class="hd">Layers</div>'+[['mode','2036 view']].concat(LAYERS).map(([k,n])=>{const on=k==='mode'?state.mode==='2036':state.layers[k];const dim=(k==='towers'||k==='prop')&&state.mode!=='2036';return '<div class="row'+(on?' on':'')+'" data-k="'+k+'"><span'+(dim?' style="color:#9a9da3"':'')+'>'+n+(dim?' <small>(2036 view)</small>':'')+'</span><span class="sw"></span></div>'}).join('');
+  el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{const k=r.dataset.k;if(k==='mode')setMode(state.mode==='2036'?'today':'2036');else{state.layers[k]=!state.layers[k];if((k==='towers'||k==='prop')&&state.layers[k]&&state.mode!=='2036')setMode('2036');apply()}})}
+function pop(id){if(id&&innerWidth<600)closeInfo();for(const p of ['layers','towers','src']){const on=p===id&&!$('#'+p).classList.contains('show');$('#'+p).classList.toggle('show',on);$('#b-'+(p==='src'?'src':p)).classList.toggle('on',on)}}
+$('#b-layers').onclick=e=>{e.stopPropagation();pop('layers')};$('#b-towers').onclick=e=>{e.stopPropagation();pop('towers')};$('#b-src').onclick=e=>{e.stopPropagation();pop('src')};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>pop(null));
+$('#tlist').innerHTML=tw.map((t,i)=>'<div class="t" data-i="'+i+'"><i class="'+dotCls(t.status)+'"></i><div><div class="n">'+t.name+'</div><div class="s">'+stTxt[t.status]+(t.year?' · '+t.year:'')+'</div></div><div class="h">'+hTxt(t)+'</div></div>').join('');
+$('#tlist').querySelectorAll('.t').forEach(r=>r.onclick=()=>{const t=tw[+r.dataset.i];setMode('2036');pop(null);flyTo(t.x,t.y,Math.max(900,t.h*5.5));showTower(t)});
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function showTower(t){const notes=[];if(t.hnote)notes.push('Height '+t.hnote+'.');if(t.loc)notes.push('Location: '+t.loc+'.');notes.push(t.fpsrc==='indicative'?'Block shape is indicative.':'Footprint from the OSM construction-site outline.');if(t.osm_h_near>=t.h-3)notes.push('Already topped out, so it also appears in Today.');
+  $('#info-b').innerHTML='<h2>'+esc(t.name)+'</h2><div class="st"><i class="'+dotCls(t.status)+'"></i>'+stTxt[t.status]+'</div><dl><dt>Height</dt><dd>'+hTxt(t)+(t.hnote&&t.hnote.startsWith('estimate')?' (estimate)':'')+'</dd><dt>Storeys</dt><dd>'+esc(t.floors||'–')+'</dd><dt>Expected</dt><dd>'+(t.year?esc(t.year):'Not published')+'</dd></dl><div class="note">'+notes.map(esc).join(' ')+'</div><div class="note">'+t.src.map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))+'</a>').join('<br>')+'</div>';
+  if(innerWidth<600)pop(null);$('#info').classList.add('show');sel=t;ask()}
+function showProp(p){$('#info-b').innerHTML='<h2>'+esc(p.n)+'</h2><div class="st">Proposed transport</div><dl><dt>Status</dt><dd style="font-weight:500">'+esc(p.status)+'</dd><dt>Timing</dt><dd style="font-weight:500">'+esc(p.year)+'</dd></dl><div class="note">Route drawn from OpenStreetMap (approximate).</div><div class="note">'+p.src.map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))+'</a>').join('<br>')+'</div>';$('#info').classList.add('show')}
+let sel=null;function closeInfo(){$('#info').classList.remove('show');sel=null}
+$('#info-x').onclick=closeInfo;
+
+// controls & camera
+const controls=new MapControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.09;controls.maxPolarAngle=Math.PI*0.46;controls.minDistance=120;controls.maxDistance=16000;controls.zoomToCursor=true;controls.screenSpacePanning=false;
+const isPhone=()=>innerWidth<600;
+const HOME=()=>{const ph=isPhone();const tx=ph?2950:2450,ty=ph?350:300;const d=ph?5200:4000;const yaw=THREE.MathUtils.degToRad(ph?-18:-28),pit=THREE.MathUtils.degToRad(ph?46:33);
+  return {t:new THREE.Vector3(tx,0,-ty),p:new THREE.Vector3(tx+Math.sin(yaw)*Math.cos(pit)*d*-1,Math.sin(pit)*d,-ty+Math.cos(yaw)*Math.cos(pit)*d)}};
+function home(){const h=HOME();camera.position.copy(h.p);controls.target.copy(h.t);controls.update();ask()}
+let fly=null;function flyTo(x,y,d){const t=new THREE.Vector3(x,0,-y);const dir=camera.position.clone().sub(controls.target).normalize();fly={t0:performance.now(),a:{t:controls.target.clone(),p:camera.position.clone()},b:{t,p:t.clone().add(dir.multiplyScalar(d))}};ask()}
+$('#b-reset').onclick=()=>{const h=HOME();fly={t0:performance.now(),a:{t:controls.target.clone(),p:camera.position.clone()},b:h};ask()};
+controls.addEventListener('change',ask);
+
+// picking
+const ray=new THREE.Raycaster();let down=null;
+canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;pop(null);
+  if(!grp('towers').visible){closeInfo();return}const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);
+  const hit=ray.intersectObjects(towerMeshes,false)[0];if(hit)showTower(hit.object.userData.t);else closeInfo()});
+document.addEventListener('click',e=>{if(!e.target.closest('.pop,#bar'))pop(null)});
+
+// render loop
+let need=true;function ask(){need=true}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();for(const m of lineMats)m.resolution.set(w,h);ask()}
+addEventListener('resize',resize);
+const v=new THREE.Vector3();
+function placeLabels(){const W=innerWidth,H=innerHeight;const occ=[];const vis=[];
+  for(const L of labels){const on=L.layer?layerVisible(L.layer):true;if(!on){L.el.style.display='none';continue}
+    v.copy(L.pos);if(L.t)v.y=L.t.h*grow+6;v.project(camera);
+    if(v.z>1||v.x<-1.1||v.x>1.1||v.y<-1.1||v.y>1.1){L.el.style.display='none';continue}
+    vis.push([L,(v.x+1)/2*W,(1-v.y)/2*H])}
+  vis.sort((a,b)=>b[0].prio-a[0].prio);
+  for(const [L,x,y] of vis){if(L.el.style.display==='none'||!L.w){L.el.style.display='';const r=L.el.getBoundingClientRect();if(r.width){L.w=r.width;L.h=r.height}}
+    let lx=x-L.w/2,ly=y-L.h/2;if(L.anchor==='b'){ly=y-L.h-2}else if(L.anchor==='l'){lx=x-6;}
+    if(lx<2||lx+L.w>W-2||ly<2||ly+L.h>H-2){L.el.style.display='none';continue}
+    const box=[lx-2,ly-1,lx+L.w+2,ly+L.h+1];
+    let clash=false;for(const o of occ){if(box[0]<o[2]&&box[2]>o[0]&&box[1]<o[3]&&box[3]>o[1]){clash=true;break}}
+    if(clash&&!(sel&&L.t===sel)){L.el.style.display='none';continue}
+    occ.push(box);L.el.style.display='';L.el.style.transform='translate('+Math.round(lx)+'px,'+Math.round(ly)+'px)';L.el.style.zIndex=Math.round(L.prio)}}
+function frame(now){requestAnimationFrame(frame);
+  if(fly){const k=Math.min(1,(now-fly.t0)/900);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;controls.target.lerpVectors(fly.a.t,fly.b.t,e);camera.position.lerpVectors(fly.a.p,fly.b.p,e);if(k>=1)fly=null;need=true}
+  if(grow<1){grow=Math.min(1,(now-growStart)/1100);const e=1-Math.pow(1-grow,3);for(const m of towerMeshes)m.scale.y=Math.max(.001,e);need=true}
+  if(controls.update())need=true;
+  if(!need)return;need=false;
+  const d=camera.position.distanceTo(controls.target);camera.near=Math.max(2,d*0.02);camera.far=d+16000;camera.updateProjectionMatrix();
+  const t=controls.target;if(Math.hypot(t.x,t.z)>R){t.multiplyScalar(R/Math.hypot(t.x,t.z))}
+  renderer.render(scene,camera);placeLabels()}
+resize();home();apply();$('#load').remove();requestAnimationFrame(frame);
+window.__setMode=setMode;window.__home=home;window.__ready=true;window.__fly=flyTo;window.__showTower=n=>showTower(tw.find(t=>t.name.startsWith(n)));
+</script>
+</body>
+</html>
